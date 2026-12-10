@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Säsongskassan: finansiera laget utan försäljning</title>
+<meta name="description" content="Säsongskassan låter familjer betala sin del direkt, släkt och vänner bidra, och ser till att ingen familj står utan. Utan att föräldrar springer runt och säljer.">
+<style>
+  :root {
+    --ink: #17212b;
+    --muted: #5b6673;
+    --line: #e3e7ec;
+    --bg: #fbfaf7;
+    --card: #ffffff;
+    --brand: #1f5f8b;
+    --brand-soft: #e6f0f7;
+    --own: #1f5f8b;
+    --gift: #e0912f;
+    --sale: #6a9a3a;
+    --pot: #8a5cb8;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+    font-size: 17px;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  h1, h2, h3 { line-height: 1.2; margin: 0 0 16px; }
+  h1 { font-size: clamp(34px, 5vw, 52px); letter-spacing: -0.02em; }
+  h2 { font-size: clamp(26px, 3.2vw, 34px); letter-spacing: -0.01em; }
+  h3 { font-size: 19px; }
+  p { margin: 0 0 14px; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 640px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; font-weight: 700; color: var(--brand); margin-bottom: 10px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+
+  header.top { padding: 20px 0; }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { font-weight: 800; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+  .logo-mark { width: 30px; height: 30px; border-radius: 9px; background: var(--brand); display: grid; place-items: center; color: #fff; font-size: 16px; }
+  .btn { display: inline-block; padding: 13px 22px; border-radius: 999px; background: var(--brand); color: #fff; text-decoration: none; font-weight: 700; }
+  .btn.ghost { background: transparent; color: var(--brand); border: 2px solid var(--brand); }
+
+  .hero { padding: 48px 0 80px; border-top: 0; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
+  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .pill { display: inline-block; background: var(--brand-soft); color: var(--brand); font-weight: 700; font-size: 13px; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  .family-card h3 { margin-bottom: 4px; }
+  .bar { display: flex; height: 16px; border-radius: 999px; overflow: hidden; background: #eef1f4; margin: 16px 0 12px; }
+  .bar span { display: block; height: 100%; }
+  .legend { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 15px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+  .swish { margin-top: 18px; display: flex; gap: 14px; align-items: center; padding-top: 16px; border-top: 1px dashed var(--line); }
+  .qr { width: 64px; height: 64px; flex: none; border-radius: 8px; background:
+      repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 8px),
+      repeating-linear-gradient(0deg, var(--ink) 0 4px, transparent 4px 8px);
+    background-blend-mode: multiply; opacity: 0.85; border: 6px solid #fff; outline: 1px solid var(--line); }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .step-num { width: 34px; height: 34px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 800; margin-bottom: 14px; }
+
+  .calc label { display: block; font-weight: 600; font-size: 15px; margin: 14px 0 4px; }
+  .calc input[type=range] { width: 100%; accent-color: var(--brand); }
+  .calc .val { float: right; font-weight: 700; color: var(--brand); }
+  .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+  .metric { background: #f6f8fa; border-radius: 12px; padding: 14px; }
+  .metric .num { font-size: 24px; font-weight: 800; }
+  .metric.bad .num { color: #b5452f; }
+  .metric.good { background: #eaf4e2; }
+  .metric.good .num { color: #3f7a1c; }
+
+  .source { border-left: 5px solid; }
+  .source.own { border-color: var(--own); }
+  .source.gift { border-color: var(--gift); }
+  .source.sale { border-color: var(--sale); }
+
+  .pot { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .pot-visual { display: flex; flex-direction: column; gap: 10px; }
+  .pot-row { display: grid; grid-template-columns: 70px 1fr; gap: 12px; align-items: center; font-size: 14px; }
+  .pot-row .bar { margin: 0; height: 12px; }
+
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .tier { text-align: center; }
+  .tier .icon { font-size: 40px; margin-bottom: 8px; }
+  .tier .price { font-size: 28px; font-weight: 800; color: var(--brand); margin: 4px 0 10px; }
+
+  .checklist { list-style: none; padding: 0; margin: 0; }
+  .checklist li { padding: 10px 0 10px 32px; position: relative; border-bottom: 1px solid var(--line); }
+  .checklist li::before { content: "✓"; position: absolute; left: 0; top: 9px; color: var(--sale); font-weight: 800; }
+
+  details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  summary { cursor: pointer; font-weight: 700; font-size: 18px; }
+  details p { margin-top: 10px; color: var(--muted); }
+
+  .cta { text-align: center; background: var(--brand); color: #fff; border-top: 0; }
+  .cta .lead { color: #d6e6f2; margin: 0 auto 28px; }
+  .cta .btn { background: #fff; color: var(--brand); }
+  footer { padding: 28px 0; font-size: 14px; color: var(--muted); text-align: center; }
+
+  @media (max-width: 820px) {
+    .hero-grid, .grid-2, .pot { grid-template-columns: 1fr; gap: 32px; }
+    .grid-3, .tiers, .results { grid-template-columns: 1fr; }
+    section { padding: 56px 0; }
+    header.top .btn { display: none; }
+    .wrap { padding: 0 18px; }
+  }
+  @media print {
+    .actions, header.top .btn, .cta .btn { display: none; }
+    section { padding: 28px 0; break-inside: avoid; }
+    .cta { background: none; color: var(--ink); }
+    .cta .lead { color: var(--muted); }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="logo"><span class="logo-mark">S</span>Säsongskassan</div>
+    <a class="btn ghost" href="#kontakt">Bli pilotförening</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill">För barn- och ungdomsföreningar</span>
+      <h1>Finansiera laget utan att föräldrarna behöver sälja.</h1>
+      <p class="lead">Säsongskassan låter varje familj betala sin del direkt, låter släkt och vänner bidra med Swish och ser till att ingen familj står utan. Mer pengar till laget, mindre jobb för alla.</p>
+      <div class="actions">
+        <a class="btn" href="#kontakt">Bli pilotförening</a>
+        <a class="btn ghost" href="#rakna">Räkna på ert lag</a>
+      </div>
+    </div>
+    <div class="card family-card" aria-label="Exempel på en familjs sida">
+      <div class="muted small">Exempel: familjens egen sida</div>
+      <h3>Alvas säsong 2026/27</h3>
+      <div class="muted">1 140 kr av 1 500 kr</div>
+      <div class="bar" role="img" aria-label="76 procent klart">
+        <span style="width:33%;background:var(--own)"></span>
+        <span style="width:30%;background:var(--gift)"></span>
+        <span style="width:13%;background:var(--sale)"></span>
+      </div>
+      <div class="legend">
+        <div><span class="dot" style="background:var(--own)"></span>Familjen själv</div><div>500 kr</div>
+        <div><span class="dot" style="background:var(--gift)"></span>Mormor, farfar och grannen</div><div>450 kr</div>
+        <div><span class="dot" style="background:var(--sale)"></span>Försäljning (föreningens andel)</div><div>190 kr</div>
+      </div>
+      <div class="swish">
+        <div class="qr" aria-hidden="true"></div>
+        <div class="small"><strong>Vill du stötta Alva?</strong><br>Skanna och swisha. Belopp och kod är redan ifyllda.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="wrap grid-2">
+    <div>
+      <div class="eyebrow">Problemet</div>
+      <h2>Försäljning är ett dyrt sätt att samla in pengar.</h2>
+      <p>Föreningen får bara behålla 25 till 40 procent av det som säljs. Resten går till leverantören. Och ofta är det föräldrarna själva som köper det mesta av kakorna och toapappret.</p>
+      <p>Då betalar familjen mer än om den hade betalat lagets andel direkt, och någon har ändå lagt kvällar på att ringa på dörrar.</p>
+    </div>
+    <div class="card calc" id="rakna">
+      <h3>Räkna på ert lag</h3>
+      <label>Det laget behöver per spelare <span class="val" id="goalV"></span></label>
+      <input type="range" id="goal" min="500" max="5000" step="100" value="1500">
+      <label>Föreningens andel av varje försäljning <span class="val" id="marginV"></span></label>
+      <input type="range" id="margin" min="15" max="60" step="5" value="35">
+      <label>Andel som familjen köper själv <span class="val" id="selfV"></span></label>
+      <input type="range" id="self" min="0" max="100" step="10" value="50">
+      <div class="results">
+        <div class="metric"><div class="small muted">Varor att sälja</div><div class="num" id="goods"></div></div>
+        <div class="metric bad"><div class="small muted">Familjen betalar ur egen ficka</div><div class="num" id="own"></div></div>
+        <div class="metric good"><div class="small muted">Med Säsongskassan</div><div class="num" id="direct"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hur">
+  <div class="wrap">
+    <div class="eyebrow">Så fungerar det</div>
+    <h2>Tre steg, en säsong.</h2>
+    <div class="grid-3" style="margin-top:28px">
+      <div class="card">
+        <div class="step-num">1</div>
+        <h3>Varje familj får ett mål</h3>
+        <p class="muted">Föreningen bestämmer lagets andel per spelare. Varje familj får en egen sida med sitt mål, utan konto eller lösenord.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">2</div>
+        <h3>Familj, släkt och vänner bidrar</h3>
+        <p class="muted">Familjen delar en länk. Mor- och farföräldrar, grannar och vänner swishar direkt till föreningens vanliga Swish-nummer.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">3</div>
+        <h3>Lagkassan täcker resten</h3>
+        <p class="muted">Allt över en familjs mål går till en gemensam lagkassa. Vid säsongsstart täcker den familjer som inte nått hela vägen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="satt">
+  <div class="wrap">
+    <div class="eyebrow">Valfrihet</div>
+    <h2>Tre sätt att fylla målet. Familjen väljer.</h2>
+    <p class="lead">Alla har inte pengar över, och alla har inte släkt som kan hjälpa till. Därför finns försäljning kvar som ett val, inte ett krav.</p>
+    <div class="grid-3" style="margin-top:28px">
+      <div class="card source own">
+        <h3>Betala själv</h3>
+        <p class="muted">Friköp: familjen betalar sin del direkt. Snabbast och billigast för den som kan.</p>
+      </div>
+      <div class="card source gift">
+        <h3>Gåvor från släkt och vänner</h3>
+        <p class="muted">En delbar länk med färdig Swish-kod. Varje gåva syns på familjens sida och räknas mot målet.</p>
+      </div>
+      <div class="card source sale">
+        <h3>Sälja, om man vill</h3>
+        <p class="muted">Via leverantörens webbshop med en egen säljlänk per barn. Bara föreningens andel räknas mot målet, och det står tydligt innan man börjar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lagkassan">
+  <div class="wrap pot">
+    <div>
+      <div class="eyebrow">Ingen står utanför</div>
+      <h2>Lagkassan jämnar ut skillnaderna.</h2>
+      <p>Familjer med mindre pengar har ofta också färre släktingar som kan hjälpa till. Därför samlas allt över målen, plus sponsorpengar, i en gemensam lagkassa.</p>
+      <p>Vid deadline täcker kassören det som fattas. Ingen annan ser vem som fick hjälp. Familjen ser bara: <strong>Er säsong är betald.</strong></p>
+    </div>
+    <div class="card pot-visual" aria-label="Exempel på hur lagkassan fyller luckor">
+      <div class="small muted">Exempel vid deadline</div>
+      <div class="pot-row"><span>Familj A</span><div class="bar"><span style="width:100%;background:var(--own)"></span></div></div>
+      <div class="pot-row"><span>Familj B</span><div class="bar"><span style="width:100%;background:var(--gift)"></span></div></div>
+      <div class="pot-row"><span>Familj C</span><div class="bar"><span style="width:55%;background:var(--sale)"></span><span style="width:45%;background:var(--pot)"></span></div></div>
+      <div class="pot-row"><span>Familj D</span><div class="bar"><span style="width:20%;background:var(--own)"></span><span style="width:80%;background:var(--pot)"></span></div></div>
+      <div class="small"><span class="dot" style="background:var(--pot)"></span>Täckt av lagkassan, syns bara för kassören</div>
+    </div>
+  </div>
+</section>
+
+<section id="sponsorer">
+  <div class="wrap">
+    <div class="eyebrow">Sponsorer</div>
+    <h2>Något att bära, inte bara ett kvitto.</h2>
+    <p class="lead">Sponsorer väljer en nivå och får något fysiskt tillbaka. Det fungerar för företag och för mormor. Beloppen bestämmer föreningen själv.</p>
+    <div class="tiers" style="margin-top:28px">
+      <div class="card tier">
+        <div class="icon" aria-hidden="true">📌</div>
+        <h3>Pin</h3>
+        <div class="price">300 kr</div>
+        <p class="muted">En samlarpin per säsong, ritad av barnen i laget. Ny design varje år.</p>
+      </div>
+      <div class="card tier">
+        <div class="icon" aria-hidden="true">🧢</div>
+        <h3>Mössa</h3>
+        <div class="price">1 000 kr</div>
+        <p class="muted">Klubbmössa med årets säsong, plus årets pin. Syns hela vintern.</p>
+      </div>
+      <div class="card tier">
+        <div class="icon" aria-hidden="true">🖼️</div>
+        <h3>Lagbild</h3>
+        <div class="price">5 000 kr</div>
+        <p class="muted">Inramad lagbild signerad av barnen, plus pin och färdiga bilder att dela i sociala medier.</p>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:18px">Varje pin sitter på ett kort med en QR-kod till sponsorns egen sida, så stödet går att visa upp. Den som ger en gåva via en familjs sida och når en nivå får också sakerna, och pengarna räknas mot familjens mål.</p>
+  </div>
+</section>
+
+<section id="kassor">
+  <div class="wrap grid-2">
+    <div>
+      <div class="eyebrow">För kassören</div>
+      <h2>Fem minuter i veckan.</h2>
+      <p>Inget nytt betalavtal och ingen ny bank. Kassören laddar upp kontoutdraget och Säsongskassan matchar betalningarna mot rätt familj eller sponsor via koden i Swish-meddelandet.</p>
+    </div>
+    <ul class="checklist">
+      <li>Använder föreningens befintliga Swish-nummer</li>
+      <li>Matchar betalningar automatiskt från kontoutdraget</li>
+      <li>Lista över pins och mössor som ska delas ut</li>
+      <li>Bara familjen och kassören ser en familjs siffror</li>
+      <li>Ni behåller ert vanliga medlemssystem</li>
+    </ul>
+  </div>
+</section>
+
+<section id="fragor">
+  <div class="wrap">
+    <div class="eyebrow">Vanliga frågor</div>
+    <h2>Frågor vi brukar få</h2>
+    <details>
+      <summary>Måste vi sluta med försäljning?</summary>
+      <p>Nej. Försäljning finns kvar som ett av tre sätt att fylla målet. Skillnaden är att ingen måste sälja, och att alla ser vad det faktiskt ger.</p>
+    </details>
+    <details>
+      <summary>Vad händer med familjer som inte har råd?</summary>
+      <p>De kan sälja, ta emot gåvor, och det som fattas vid deadline täcks av lagkassan. Ingen annan än kassören ser vem som fick hjälp.</p>
+    </details>
+    <details>
+      <summary>Behöver föreningen Swish Handel eller ett nytt avtal med banken?</summary>
+      <p>Nej. Betalningar går till föreningens vanliga Swish-nummer. QR-koden fyller i belopp och kod så att betalningen hittar rätt.</p>
+    </details>
+    <details>
+      <summary>Vem ser vad?</summary>
+      <p>Familjen ser sin egen sida. Kassören ser allt. Sponsorer syns på föreningens sponsorvägg bara om de själva väljer det.</p>
+    </details>
+    <details>
+      <summary>Finns det redan?</summary>
+      <p>Vi bygger Säsongskassan nu och söker några föreningar som vill vara med från start och påverka hur den blir.</p>
+    </details>
+  </div>
+</section>
+
+<section class="cta" id="kontakt">
+  <div class="wrap">
+    <h2>Vill ni slippa försäljningen nästa säsong?</h2>
+    <p class="lead">Vi söker 2 till 3 pilotföreningar. Ni får hjälp att komma igång och är med och formar hur verktyget blir.</p>
+    <a class="btn" href="mailto:KONTAKT@EXEMPEL.SE?subject=Pilot%20S%C3%A4songskassan">Hör av er</a>
+  </div>
+</section>
+
+<footer>Säsongskassan · Mer pengar till laget, mindre jobb för föräldrarna.</footer>
+
+<script>
+  const fmt = n => Math.round(n).toLocaleString("sv-SE") + " kr";
+  const el = id => document.getElementById(id);
+  function update() {
+    const goal = +el("goal").value, margin = +el("margin").value, self = +el("self").value;
+    const goods = goal / (margin / 100);
+    const own = goods * self / 100;
+    el("goalV").textContent = fmt(goal);
+    el("marginV").textContent = margin + " %";
+    el("selfV").textContent = self + " %";
+    el("goods").textContent = fmt(goods);
+    el("own").textContent = fmt(own);
+    el("direct").textContent = fmt(goal);
+    el("own").parentElement.className = "metric " + (own > goal ? "bad" : "");
+  }
+  ["goal", "margin", "self"].forEach(id => el(id).addEventListener("input", update));
+  update();
+</script>
+</body>
+</html>
